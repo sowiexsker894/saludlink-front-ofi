@@ -173,5 +173,12 @@ export const PATIENT_ROUTES: Routes = [
         (m) => m.RecordatoriosAlertasComponent,
       ),
   },
+  {
+    path: 'asistente-citas',
+    loadComponent: () =>
+      import('../assistant/ai-appointment-assistant/ai-appointment-assistant').then(
+        (m) => m.AiAppointmentAssistant,
+      ),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
 ];

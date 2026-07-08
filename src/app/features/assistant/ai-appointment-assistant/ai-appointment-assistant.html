@@ -1,0 +1,49 @@
+<section class="ai-page">
+  <article class="ai-card">
+    <header class="ai-header">
+      <span class="badge">IA</span>
+      <div>
+        <h1>Asistente de citas</h1>
+        <p>Consulta o solicita ayuda para gestionar tus citas médicas.</p>
+      </div>
+    </header>
+
+    <div class="examples">
+      <button
+        type="button"
+        *ngFor="let example of examples"
+        (click)="useExample(example)"
+      >
+        {{ example }}
+      </button>
+    </div>
+
+    <label class="field">
+      Mensaje para el asistente
+      <textarea
+        [(ngModel)]="message"
+        rows="5"
+        placeholder="Ejemplo: Reserva pediatría el lunes a las 9"
+      ></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="primary" (click)="sendMessage()" [disabled]="loading">
+        {{ loading ? 'Consultando...' : 'Enviar consulta' }}
+      </button>
+
+      <button type="button" class="secondary" (click)="clear()">
+        Limpiar
+      </button>
+    </div>
+
+    <section class="response" *ngIf="reply">
+      <h2>Respuesta del asistente</h2>
+      <p>{{ reply }}</p>
+    </section>
+
+    <p class="error" *ngIf="error">
+      {{ error }}
+    </p>
+  </article>
+</section>
